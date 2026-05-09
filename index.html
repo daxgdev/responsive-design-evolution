@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Evolución del diseño web responsivo</title>
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>Evolución del diseño web responsivo</h1>
+        <p>
+          Explora cada etapa de la maquetacion web, desde los enfoques iniciales
+          hasta las soluciones modernas
+        </p>
+      </div>
+      <nav class="navbar">
+        <button class="tab" data-section="fixed">Diseño fijo</button>
+        <button class="tab" data-section="fluid">Diseño fluido</button>
+        <button class="tab" data-section="adaptative">Diseño adaptativo</button>
+        <button class="tab" data-section="responsive">Diseño responsivo</button>
+        <button class="tab" data-section="floats">Floats</button>
+        <button class="tab" data-section="flex">Flexbox</button>
+        <button class="tab" data-section="grid">
+          Grid + Container queries
+        </button>
+      </nav>
+    </header>
+    <button class="navbar-button">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+    <main>
+      <section class="fixed" data-id="fixed">
+        <div class="example">
+          <h2 class="section-title">Diseño Fijo</h2>
+          <p>
+            Este cuadro de ejemplo mantendrá su ancho de 960px sin importar el
+            tamaño de la pantalla.
+          </p>
+        </div>
+        <p class="explanation">
+          <strong>Explicación:</strong>
+          Tener un ancho fijo en un elemento web implica que este va a generar
+          un scroll horizontal en el navegador si la resolucion de la pantalla
+          es mas pequeña que el ancho definido en el elemento. Esta era la
+          manera en la que se marcaba el diseño de una pagina web a finales de
+          los años 90. Sin embargo, debido a las propuestas actuales de CSS,
+          podemos definir medidas de alto y ancho relativas al tamano de la
+          pantalla, consiguiendo una mejor visualizacion y experiencia de
+          usuario.
+        </p>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.fixed {
+  width: 960px;
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="fluid" data-id="fluid">
+        <div class="example">
+          <h2 class="section-title">Diseño Fluido</h2>
+          <p>
+            Este cuadro de ejemplo tiene un ancho de 100% y se adapta al tamaño
+            de la pantalla sin importar el ancho del navegador.
+          </p>
+        </div>
+        <p class="explanation">
+          <strong>Explicación:</strong>
+          El diseño fluido es una técnica de diseño web que permite que el
+          contenido de una página web se adapte al tamaño de la pantalla sin
+          importar el ancho del navegador. Esta técnica se logra utilizando
+          unidades relativas como porcentajes en lugar de unidades absolutas
+          como píxeles.
+        </p>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.fluid {
+  width: 100%;
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="adaptative" data-id="adaptative">
+        <div class="example">
+          <h2 class="section-title">Diseño Adaptativo</h2>
+          <p>
+            Este cuadro de ejemplo se ira adaptando conforme al tamaño de la
+            pantalla usando media queries
+          </p>
+        </div>
+        <p class="explanation">
+          <strong>Explicación:</strong>
+          El diseño adaptativo usa media queries para adaptar el contenido a la
+          pantalla dependiendo la resolución del dispositivo u otros factores,
+          en este caso se define que dependiendo del ancho del navegador en
+          píxeles, se usará un tamaño diferente para nuestra sección. Este tipo
+          de diseño nos abre varias posibilidades, ya que podemos definir
+          diferentes estilos para diferentes resoluciones, logrando una mejor
+          experiencia de usuario. Sin embargo, tiene la desventaja de ser
+          rígido, ya que depende de las reglas que le hayan sido definidas para
+          que la media query se pueda activar.
+        </p>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.adaptative .example {
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+}
+
+@media screen and (min-width: 768px) {
+  .adaptative {
+    max-width: 600px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .adaptative {
+    max-width: 768px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .adaptative {
+    max-width: 1024px;
+  }
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="responsive" data-id="responsive">
+        <div class="example">
+          <h2 class="section-title">Diseño Responsivo</h2>
+          <p>
+            Para el siguiente ejemplo, se usara la propiedad CSS grid. La cual
+            crea una grilla o cuadricula donde se acomodaran los elementos
+            manteniendo el mismo orden y tamano sin importar el tamaño de los
+            elementos. Entre mas grande sea la pantalla, mayor sera el numero de
+            columnas.
+          </p>
+        </div>
+        <div class="responsive-grid">
+          <div class="responsive-grid-item">Elemento #1</div>
+          <div class="responsive-grid-item">Elemento #2</div>
+          <div class="responsive-grid-item">Elemento #3</div>
+          <div class="responsive-grid-item">Elemento #4</div>
+          <div class="responsive-grid-item">Elemento #5</div>
+          <div class="responsive-grid-item">Elemento #6</div>
+          <div class="responsive-grid-item">Elemento #7</div>
+          <div class="responsive-grid-item">Elemento #8</div>
+          <div class="responsive-grid-item">Elemento #9</div>
+          <div class="responsive-grid-item">Elemento #10</div>
+          <div class="responsive-grid-item">Elemento #11</div>
+          <div class="responsive-grid-item">Elemento #12</div>
+          <div class="responsive-grid-item">Elemento #13</div>
+          <div class="responsive-grid-item">Elemento #14</div>
+          <div class="responsive-grid-item">Elemento #15</div>
+          <div class="responsive-grid-item">Elemento #16</div>
+          <div class="responsive-grid-item">Elemento #17</div>
+          <div class="responsive-grid-item">Elemento #18</div>
+        </div>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="floats" data-id="floats">
+        <div class="example">
+          <h2 class="section-title">Floats</h2>
+          <p>
+            La propiedad CSS float ubica un elemento al lado izquierdo o derecho
+            de su contenedor, permitiendo a los elementos de texto y en línea
+            aparecer a su costado. El elemento es removido del normal flujo de
+            la página, aunque aún sigue siendo parte del flujo (a diferencia del
+            posicionamiento absoluto).
+          </p>
+        </div>
+        <div class="floats-example">
+          <img src="https://placehold.co/200x100" alt="" />
+          <p>
+            Al usar la propiedad <code>float: left;</code> en una imagen, esta
+            se movera al lado izquierdo de su contenedor y el texto fluira a su
+            alrededor.
+          </p>
+        </div>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.floats-example {
+  height: 200px;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+}
+
+.floats-example > img {
+  float: left;
+  margin-right: 2rem;
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="flex" data-id="flex">
+        <div class="example">
+          <h2 class="section-title">Flexbox</h2>
+          <p>
+            La propiedad CSS flex es una propiedad resumida que indica la
+            capacidad de un elemento flexible para alterar sus dimensiones y
+            llenar el espacio disponible. Los elementos flexibles pueden ser
+            estirados para utilizar el espacio disponible proporcional a su
+            factor de crecimiento flexible o su factor de contracción flexible
+            para evitar desbordamiento.
+          </p>
+        </div>
+        <div class="flex-example">
+          <div class="flex-item">Elemento #1</div>
+          <div class="flex-item">Elemento #2</div>
+          <div class="flex-item">Elemento #3</div>
+          <div class="flex-item">Elemento #4</div>
+        </div>
+        <p class="explanation">
+          <strong>Explicación:</strong>
+          Al usar la propiedad <code>display: flex;</code> en el contenedor de
+          los elementos, estos se acomodan en una sola fila y mantienen el mismo
+          tamaño sin importar el tamaño de los elementos. Luego se usa
+          <code>flex-direction: column;</code> para que los elementos se
+          acomoden en una sola columna, de arriba hacia abajo. Finalmente se usa
+          <code>justify-content: center;</code> para que los elementos se
+          acomoden en el centro del contenedor.
+        </p>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.flex-example {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+
+      <section class="grid" data-id="grid">
+        <div class="example">
+          <h2 class="section-title">Grid + container queries</h2>
+          <p>
+            La regla CSS <code>@container</code> es una regla de grupo
+            condicional que aplica estilos a un contexto de contención. Las
+            declaraciones de estilo se filtran según una condición y se aplican
+            a los elementos que se encuentran dentro del contenedor si la
+            condición es verdadera. La condición se evalúa cuando cambia el
+            tamaño del contenedor consultado, la característica de estilo o el
+            estado de desplazamiento. En este caso se usaran las container
+            queries para cambiar el color del contenedor grid dependiendo del
+            ancho de la pantalla.
+          </p>
+        </div>
+        <div class="container-queries">
+          <div class="container-queries-item">Elemento #1</div>
+          <div class="container-queries-item">Elemento #2</div>
+          <div class="container-queries-item">Elemento #3</div>
+          <div class="container-queries-item">Elemento #4</div>
+          <div class="container-queries-item">Elemento #5</div>
+          <div class="container-queries-item">Elemento #6</div>
+          <div class="container-queries-item">Elemento #7</div>
+          <div class="container-queries-item">Elemento #8</div>
+          <div class="container-queries-item">Elemento #9</div>
+          <div class="container-queries-item">Elemento #10</div>
+          <div class="container-queries-item">Elemento #11</div>
+          <div class="container-queries-item">Elemento #12</div>
+          <div class="container-queries-item">Elemento #13</div>
+          <div class="container-queries-item">Elemento #14</div>
+          <div class="container-queries-item">Elemento #15</div>
+          <div class="container-queries-item">Elemento #16</div>
+          <div class="container-queries-item">Elemento #17</div>
+          <div class="container-queries-item">Elemento #18</div>
+        </div>
+        <h2>Ejemplo de código</h2>
+        <div class="code-example">
+          <pre> 
+            <code>
+.grid {
+  container-type: inline-size;
+  container-name: container-queries;
+}
+.container-queries {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.container-queries-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 0.75rem;
+  font-weight: bold;
+}
+
+...
+
+@container container-queries (width > 768px) {
+  .container-queries {
+    background-color: #131216;
+    color: var(--dark-text);
+  }
+  .container-queries-item {
+    border-color: var(--dark-text);
+  }
+}
+@container container-queries (width > 1024px) {
+  .container-queries {
+    background-color: #4e2ad3;
+  }
+}
+@container container-queries (width > 1280px) {
+  .container-queries {
+    background-color: #1bff72;
+    color: var(--text);
+  }
+  .container-queries-item {
+    border-color: var(--border-color);
+  }
+}
+            </code>
+          </pre>
+        </div>
+      </section>
+    </main>
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
